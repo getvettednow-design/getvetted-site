@@ -141,10 +141,12 @@
     </div>
   </div>
 
-  <form name="waitlist" method="POST" data-netlify="true">
-    <input type="email" name="email" placeholder="Enter your email for early access..." required />
-    <button type="submit">Join Early Access</button>
-  </form>
+  <form name="waitlist" method="POST" netlify>
+  <input type="hidden" name="form-name" value="waitlist" />
+  <input type="email" name="email" placeholder="Enter your email for early access..." required />
+  <button type="submit">Join Early Access</button>
+</form>
+
 
   <footer>&copy; 2026 Get Vetted &bull; Created by Daniel Brecher</footer>
 </body>
