@@ -119,6 +119,121 @@
     }
     button:hover { transform: translateY(-1px); box-shadow: 0 0 20px var(--teal-glow); }
     footer { color: var(--muted); font-size: 0.85rem; }
+    .proof {
+      width: 100%;
+      max-width: 760px;
+      margin: 1rem auto 2.5rem;
+      text-align: left;
+    }
+    .proof h2 {
+      font-size: clamp(1.7rem, 4.5vw, 2.4rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      text-align: center;
+      margin-bottom: 0.6rem;
+    }
+    .proof h2 span { color: var(--teal); }
+    .proof .proof-sub {
+      text-align: center;
+      color: var(--muted);
+      font-size: 1.1rem;
+      line-height: 1.6;
+      margin-bottom: 2rem;
+    }
+    .proof .proof-sub strong { color: var(--text); }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+    @media (max-width: 560px) {
+      .stats-grid { grid-template-columns: 1fr; }
+    }
+    .stat {
+      background: var(--card);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 16px;
+      padding: 1.25rem 1.4rem;
+    }
+    .stat .stat-num {
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--teal);
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+    }
+    .stat .stat-label {
+      color: var(--muted);
+      font-size: 0.95rem;
+      line-height: 1.5;
+      margin-top: 0.4rem;
+    }
+    .stat .stat-label strong { color: var(--text); }
+    .social-note {
+      background: rgba(45, 212, 191, 0.08);
+      border: 1px solid rgba(45, 212, 191, 0.35);
+      border-radius: 16px;
+      padding: 1.25rem 1.4rem;
+      font-size: 1.05rem;
+      line-height: 1.6;
+      margin-bottom: 2rem;
+    }
+    .social-note strong { color: var(--teal); }
+    .proof h3 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      text-align: center;
+      margin-bottom: 1rem;
+    }
+    .table-wrap { overflow-x: auto; margin-bottom: 0.75rem; }
+    table.proof-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.95rem;
+      text-align: left;
+    }
+    table.proof-table th,
+    table.proof-table td {
+      padding: 0.7rem 0.8rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      vertical-align: top;
+    }
+    table.proof-table th {
+      color: var(--muted);
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    table.proof-table td.num { font-weight: 700; color: var(--teal); white-space: nowrap; }
+    table.proof-table tr.worst td:first-child { font-weight: 700; }
+    .worst-tag {
+      display: inline-block;
+      background: rgba(220, 38, 38, 0.18);
+      border: 1px solid rgba(220, 38, 38, 0.5);
+      color: #fca5a5;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 0.15rem 0.5rem;
+      border-radius: 999px;
+      margin-left: 0.4rem;
+      white-space: nowrap;
+    }
+    .proof .fine-print {
+      color: var(--muted);
+      font-size: 0.8rem;
+      line-height: 1.5;
+      text-align: center;
+      margin-bottom: 1.5rem;
+    }
+    .proof .closer {
+      text-align: center;
+      font-size: 1.15rem;
+      font-weight: 700;
+      line-height: 1.5;
+    }
+    .proof .closer span { color: var(--teal); }
   </style>
 </head>
 <body>
@@ -142,13 +257,100 @@
     </div>
   </div>
 
-  <video src="getvetted-demo-final2.mp4" autoplay loop muted playsinline controls style="width: 100%; max-width: 560px; border-radius: 12px; margin: 1.5rem auto; display: block;"></video>
-
   <form name="waitlist" method="POST" netlify>
   <input type="hidden" name="form-name" value="waitlist" />
   <input type="email" name="email" placeholder="Enter your email for early access..." required />
   <button type="submit">Join Early Access</button>
 </form>
+
+  <section class="proof" id="proof">
+    <h2>Verified <span>doesn&rsquo;t mean safe.</span></h2>
+    <p class="proof-sub">They say they&rsquo;re verified. <strong>That doesn&rsquo;t mean anything.</strong></p>
+
+    <div class="stats-grid">
+      <div class="stat">
+        <div class="stat-num">1 in 4</div>
+        <div class="stat-label">Americans have run into a <strong>fake profile or AI bot</strong> (McAfee, 2026)</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">36%</div>
+        <div class="stat-label">of dating-app users have been <strong>catfished</strong> &mdash; and 19% were asked for money (MeasuringU, 2024)</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">$929.3M</div>
+        <div class="stat-label">lost to romance scams in 2025, <strong>up 38%</strong> in a year (FBI IC3)</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">~1.5M</div>
+        <div class="stat-label">scammers matched real users on <strong>Tinder and Hinge</strong> in nine months of 2025 (US Senate report, from Match Group&rsquo;s own data)</div>
+      </div>
+    </div>
+
+    <div class="social-note">
+      And it&rsquo;s bigger than dating apps. Nearly <strong>60% of romance-scam losses started on social media</strong> &mdash; $298 million in 2025 alone (FTC). Meta removed <strong>159 million scam ads</strong> and disabled <strong>10.9 million scam accounts</strong> that year. TikTok, Instagram, Facebook &mdash; it&rsquo;s everywhere the conversation happens.
+    </div>
+
+    <h3>The worst of the seven</h3>
+    <div class="table-wrap">
+      <table class="proof-table">
+        <thead>
+          <tr>
+            <th>App</th>
+            <th>Catfished</th>
+            <th>Asked for money</th>
+            <th>Notes</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="worst">
+            <td>OkCupid <span class="worst-tag">WORST</span></td>
+            <td class="num">45%</td>
+            <td>&mdash;</td>
+            <td>Worst for catfishing of all seven</td>
+          </tr>
+          <tr class="worst">
+            <td>Tinder <span class="worst-tag">WORST</span></td>
+            <td class="num">42%</td>
+            <td class="num">37%</td>
+            <td>Worst for money asks</td>
+          </tr>
+          <tr>
+            <td>Match</td>
+            <td class="num">39%</td>
+            <td>&mdash;</td>
+            <td>Fakes are the top complaint in its bad reviews</td>
+          </tr>
+          <tr>
+            <td>Plenty of Fish</td>
+            <td class="num">39%</td>
+            <td>&mdash;</td>
+            <td></td>
+          </tr>
+          <tr>
+            <td>Hinge</td>
+            <td class="num">~36%</td>
+            <td class="num">9%</td>
+            <td></td>
+          </tr>
+          <tr>
+            <td>Facebook Dating</td>
+            <td class="num">18%</td>
+            <td class="num">11%</td>
+            <td></td>
+          </tr>
+          <tr>
+            <td>Bumble</td>
+            <td>&mdash;</td>
+            <td class="num">5%</td>
+            <td>Lowest money-ask rate &mdash; but fakes still top its bad reviews</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="fine-print">Per-app rates from a 2024 survey of 280 US dating-app users (MeasuringU). Small sample &mdash; the direction is clear. Sources: FBI IC3 2025; FTC Data Spotlight, April 2026; McAfee, 2026; MeasuringU, 2024; US Senate JEC report, October 2026; Meta, March 2026.</p>
+
+    <p class="closer">A badge proves a live face matched one photo. <span>It proves nothing about who is typing.</span></p>
+  </section>
 
   <!-- Your existing footer links/contact email are right above here -->
 
@@ -162,7 +364,6 @@
       Verified removal requests are reviewed within 72 hours and permanently purge the associated hash from our active warning index.
     </p>
   </div>
-</footer>
 
   <footer>&copy; 2026 Get Vetted &bull; Created by Daniel Brecher</footer>
 </body>
