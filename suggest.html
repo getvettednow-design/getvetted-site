@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Suggest a Feature — Get Vetted</title>
+  <style>
+    :root {
+      --bg: #0b0e14;
+      --card: #141923;
+      --teal: #2dd4bf;
+      --teal-glow: rgba(45, 212, 191, 0.35);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body {
+      background: radial-gradient(circle at top, #132229 0%, var(--bg) 60%);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 0 1.25rem 3rem;
+    }
+      background: #b45309;
+      color: #fff7ed;
+      text-align: center;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-size: 0.85rem;
+      padding: 0.6rem 1rem;
+      margin: 0 -1.25rem 2rem;
+    }
+    .wrap { width: 100%; max-width: 720px; margin: 0 auto; }
+    .brand { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1.75rem; }
+    .brand img { width: 44px; height: 44px; border-radius: 10px; object-fit: cover; }
+    .brand .name { font-weight: 800; font-size: 1.15rem; letter-spacing: -0.01em; }
+    .brand .name span { color: var(--teal); }
+    .badge {
+      display: inline-flex;
+      background: rgba(45, 212, 191, 0.12);
+      border: 1px solid var(--teal);
+      color: var(--teal);
+      padding: 0.4rem 1rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
+    h1 { font-size: clamp(2rem, 5vw, 2.8rem); font-weight: 800; letter-spacing: -0.02em; line-height: 1.1; margin-bottom: 0.75rem; }
+    h1 span { color: var(--teal); }
+    .lede { color: var(--muted); font-size: 1.05rem; line-height: 1.6; margin-bottom: 1.5rem; }
+    label { display: block; font-size: 0.9rem; font-weight: 600; margin: 1rem 0 0.4rem; }
+    label .optional { color: var(--muted); font-weight: 400; }
+    input[type="text"], input[type="email"], textarea {
+      width: 100%;
+      padding: 0.85rem 1rem;
+      border-radius: 12px;
+      border: 1px solid #334155;
+      background: #0f172a;
+      color: var(--text);
+      font-size: 1rem;
+      outline: none;
+    }
+    input:focus, textarea:focus { border-color: var(--teal); }
+    textarea { min-height: 120px; resize: vertical; }
+    button {
+      margin-top: 1.25rem;
+      padding: 0.95rem 1.8rem;
+      border-radius: 12px;
+      border: none;
+      background: var(--teal);
+      color: #042f2e;
+      font-weight: 700;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    button:hover { transform: translateY(-1px); box-shadow: 0 0 20px var(--teal-glow); }
+    .hidden { display: none; }
+    footer { color: var(--muted); font-size: 0.85rem; text-align: center; margin-top: 3rem; line-height: 1.8; }
+    footer a { color: var(--teal); text-decoration: none; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="brand">
+      <div class="name">GET <span>VETTED</span></div>
+    </div>
+
+    <div class="badge">Suggest a Feature</div>
+    <h1>What should Get Vetted <span>do next?</span></h1>
+    <p class="lede">You&rsquo;re the ones meeting these profiles. If there&rsquo;s a check, a signal, or a shortcut that would help you spot a fake faster, tell us. We read every suggestion.</p>
+
+    <form name="suggest" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+      <input type="hidden" name="form-name" value="suggest" />
+      <p class="hidden">
+        <label>Don&rsquo;t fill this out if you&rsquo;re human: <input name="bot-field" /></label>
+      </p>
+      <label for="idea">Your idea</label>
+      <textarea id="idea" name="idea" placeholder="What should the app do?" required></textarea>
+      <label for="why">Why would it help?</label>
+      <textarea id="why" name="why" placeholder="What problem does it solve for you?" required></textarea>
+      <label for="name">Your name <span class="optional">(optional)</span></label>
+      <input type="text" id="name" name="name" autocomplete="name" />
+      <label for="email">Your email <span class="optional">(optional &mdash; only if you want a reply)</span></label>
+      <input type="email" id="email" name="email" autocomplete="email" />
+      <button type="submit">Send suggestion</button>
+    </form>
+
+    <footer>
+      <a href="/help">Help &amp; Support</a> &bull; <a href="/faq">FAQ</a> &bull; <a href="/privacy">Privacy</a> &bull; <a href="/terms">Terms</a><br />
+      &copy; 2026 Get Vetted
+    </footer>
+    <!-- DRAFT NOTE: After publishing, enable Netlify Forms email notifications for the "suggest" form to admin@getvetted.now (Netlify dashboard: Site configuration -> Forms -> Form notifications), or submissions will only sit in the Netlify dashboard. -->
+  </div>
+</body>
+</html>
