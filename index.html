@@ -235,6 +235,17 @@
       line-height: 1.5;
     }
     .proof .closer span { color: var(--teal); }
+
+    /* Electric email bar */
+    @property --zap-angle { syntax: "<angle>"; initial-value: 0deg; inherits: false; }
+    .zap-wrap{position:relative;width:100%;max-width:520px;margin:1.4rem auto 2rem;padding:3px;border-radius:18px;background:conic-gradient(from var(--zap-angle),transparent 0deg,#2dd4bf 40deg,#a7f3ea 70deg,transparent 110deg,transparent 180deg,#2dd4bf 220deg,#5eead4 255deg,transparent 300deg);animation:zap-spin 2.6s linear infinite;box-shadow:0 0 22px rgba(45,212,191,.55),0 0 55px rgba(45,212,191,.28)}
+    @keyframes zap-spin{to{--zap-angle:360deg}}
+    .zap-wrap form{margin:0;max-width:none;background:#0b1220;border-radius:15px;padding:.55rem}
+    .zap-wrap input[type="email"]{border:1px solid rgba(45,212,191,.65);box-shadow:inset 0 0 12px rgba(45,212,191,.18);min-height:54px;font-size:1.05rem}
+    .zap-wrap button{min-height:54px}
+    @media(max-width:560px){.zap-wrap{margin-top:1.1rem}.zap-wrap form{flex-direction:column}.zap-wrap input[type="email"],.zap-wrap button{width:100%;flex:none}.subtitle{margin-bottom:.6rem}}
+    footer{line-height:1.9;margin-top:2.5rem}
+    footer a{color:var(--teal);text-decoration:none}
   </style>
 </head>
 <body>
@@ -245,6 +256,13 @@
         Spot AI-generated profiles, catfish accounts, bot activity, and malicious links before you reply &mdash; on dating apps (Tinder, Bumble, Hinge, OkCupid, Match, Plenty of Fish, Facebook Dating) and social media (Instagram, TikTok, Snapchat, Facebook, X, Telegram &amp; WhatsApp). One tap. Instant Evidence Card.
   </p>
   <p style="font-size: 1.15rem; font-weight: 800; line-height: 1.5; margin: 0.5rem 0 0;">Just because they say their users are verified doesn&rsquo;t mean they&rsquo;re real.</p>
+<div class="zap-wrap">
+<form name="waitlist" method="POST" netlify>
+  <input type="hidden" name="form-name" value="waitlist" />
+  <input type="email" name="email" placeholder="Enter your email for early access..." required />
+  <button type="submit">Join Early Access</button>
+</form>
+</div>
 
   <div class="evidence-card">
     <div class="shield-risk">HIGH RISK</div>
@@ -259,11 +277,7 @@
     </div>
   </div>
 
-  <form name="waitlist" method="POST" netlify>
-  <input type="hidden" name="form-name" value="waitlist" />
-  <input type="email" name="email" placeholder="Enter your email for early access..." required />
-  <button type="submit">Join Early Access</button>
-</form>
+  
 
   <div style="margin: 2.5rem 0 0.5rem; padding: 1.25rem 1.5rem; background: rgba(45, 212, 191, 0.08); border: 1px solid rgba(45, 212, 191, 0.35); border-radius: 12px; font-size: 1.05rem; line-height: 1.6;">
     <strong>Get Vetted can&rsquo;t stop every scam &mdash; nobody can.</strong> But before you reply to a stranger, one tap checks the profile four ways: AI face detection, stolen-photo reverse search, scam-text patterns, and community flags. Seconds later you get an Evidence Card with a 0&ndash;100 risk score, so you know what you&rsquo;re dealing with before you engage.
@@ -460,6 +474,6 @@
     </p>
   </div>
 
-  <footer>&copy; 2026 Get Vetted &bull; Created by Daniel Brecher</footer>
+  <footer><a href="/">Home</a> &bull; <a href="/help">Help &amp; Support</a> &bull; <a href="/faq">FAQ</a> &bull; <a href="/suggest">Suggest a feature</a> &bull; <a href="/privacy">Privacy</a> &bull; <a href="/terms">Terms</a><br />&copy; 2026 Get Vetted &bull; Created by Daniel Brecher</footer>
 </body>
 </html>
