@@ -193,7 +193,7 @@
     </section>
   </div>
 </main>
-<footer><button type="button" class="home-hint" id="homeHintBtn">＋ Add to Home Screen</button><span>Drag the needle · v8 · Dec 21, 2026</span></footer>
+<footer><button type="button" class="home-hint" id="homeHintBtn">＋ Add to Home Screen</button><span>Drag the needle · v9 · Dec 21, 2026</span></footer>
 <section class="stamp-result home-help" id="homeHelp" aria-label="Add to home screen instructions">
   <button type="button" class="stamp-close" id="homeClose" aria-label="Close instructions">✕</button>
   <div class="home-steps">
@@ -359,8 +359,7 @@
 
   function verdictText(){
     var z=zoneOf(value);
-    var subj = who==="mine" ? "I'm" : "You're";
-    return "PETTY-O-METER: "+subj+" a "+value+" — "+z.name+". "+z.desc+" No calibration, no appeals. Get your own Petty-o-meter and stamp somebody back: https://getvetted.now/petty";
+    return "PETTY-O-METER: That was a "+value+" — "+z.name+". "+z.desc+" No calibration, no appeals. Get your own Petty-o-meter and stamp somebody back: https://getvetted.now/petty";
   }
 
   /* ---- Stamp picture (canvas) ---- */
@@ -409,7 +408,7 @@
     // verdict strip
     x.fillStyle="#16130e";
     x.font="62px Anton, 'Arial Narrow', sans-serif";
-    x.fillText((who==="mine"?"I'M A ":"YOU'RE A ")+value+" — "+z.name, cx, 878);
+    x.fillText("THAT WAS A "+value+" — "+z.name, cx, 878);
     x.font="700 31px Archivo, Arial, sans-serif"; x.fillStyle="#5c564a";
     x.fillText("No calibration. No appeals.", cx, 932);
     // get-yours banner, baked into every stamp that gets sent
