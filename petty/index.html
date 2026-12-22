@@ -41,15 +41,15 @@
     .dial-wrap{width:min(94vw,340px) !important}
   }
   .tagline{
-    text-align:center;font-weight:800;font-size:clamp(17px,5vw,22px);line-height:1.2;margin:0 0 8px;
+    text-align:center;font-weight:800;font-size:clamp(15px,4.7vw,20px);white-space:nowrap;line-height:1.2;margin:0 0 8px;
   }
   .tagline .no{white-space:nowrap}
   .instruction{text-align:left;font-weight:900;font-size:17px;margin:2px 0 0}
   /* Rate mine / theirs */
-  .toggle{display:flex;border:3px solid var(--line);border-radius:999px;overflow:hidden;margin:0 auto 8px;max-width:420px;background:var(--card)}
+  .toggle{display:flex;width:100%;border:3px solid var(--line);border-radius:999px;overflow:hidden;margin:0 auto 8px;max-width:420px;background:var(--card)}
   .toggle button{
     flex:1;appearance:none;border:0;background:transparent;color:var(--ink);cursor:pointer;
-    font:800 16px "Archivo",sans-serif;padding:9px 8px;min-height:44px;white-space:nowrap;
+    font:800 16px "Archivo",sans-serif;padding:9px 8px;min-height:44px;
   }
   .toggle button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
   /* Dial */
@@ -63,7 +63,7 @@
   /* Verdict */
   .verdict{text-align:left;margin:8px auto 0;max-width:520px}
   .verdict .big{text-align:center;font-family:"Anton",sans-serif;font-size:clamp(27px,7.4vw,38px);line-height:1.05;letter-spacing:.01em}
-  .verdict .desc{font-size:clamp(17px,4.8vw,20px);font-weight:600;color:var(--muted);line-height:1.3;margin-top:4px;min-height:2.6em}
+  .verdict .desc{font-size:clamp(13.5px,3.65vw,17px);font-weight:600;color:var(--muted);line-height:1.3;margin-top:4px;min-height:2.6em}
   /* Slider */
   .slider-row{display:flex;align-items:center;gap:12px;max-width:520px;margin:4px auto 0;width:100%}
   .slider-row .end{font-family:"Anton",sans-serif;font-size:15px}
@@ -128,7 +128,7 @@
   /* Tiny landing pill: home-screen prompt, no layout space taken from the dial */
   footer button.home-hint{appearance:none;cursor:pointer;background:var(--funny);color:#16130e;
     border:3px solid var(--line);border-radius:999px;font:900 14px "Archivo",sans-serif;
-    padding:7px 14px;min-height:38px;white-space:nowrap;box-shadow:0 3px 0 var(--line);
+    padding:7px 14px;min-height:38px;box-shadow:0 3px 0 var(--line);
     animation:homePulse 1.6s ease-in-out 3}
   footer button.home-hint:active{transform:translateY(2px);box-shadow:0 1px 0 var(--line)}
   @keyframes homePulse{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
@@ -218,7 +218,7 @@
     {name:"FUNNY",             from:15, to:45,  jump:32, color:"#ffd93d", dark:"#8a6d00", labelSize:21,
      desc:"Maximum funny territory. The joke hits and nobody's butt-hurt."},
     {name:"PETTY",             from:45, to:60,  jump:52, color:"#ff9f2e", dark:"#a85a00", labelSize:21,
-     desc:"Overt on purpose, probably funny. Petty is a choice — own it out loud."},
+     desc:"Overt on purpose, probably funny.<br/><span style=\"white-space:nowrap\">Petty is a choice. Own it out loud</span>"},
     {name:"PASSIVE AGGRESSIVE",from:60, to:80,  jump:70, color:"#ff7aa8", dark:"#b81e57", labelSize:15,
      lines:["PASSIVE","AGGRESSIVE"],
      desc:"The jab pretending it never happened. Rude with plausible deniability."},
@@ -308,7 +308,7 @@
     zoneText.textContent=z.name; zoneText.setAttribute("fill",z.dark);
     hubDot.setAttribute("fill",z.color);
     big.textContent=value+" — "+z.name;
-    desc.textContent=z.desc+" 👇 Drag the needle";
+    desc.innerHTML=z.desc.includes("</span>")?z.desc.replace("</span>"," 👇 Drag the needle</span>"):z.desc+" 👇 Drag the needle";
     slider.value=value;
     wrap.setAttribute("aria-valuenow",value);
     wrap.setAttribute("aria-valuetext",value+", "+z.name.toLowerCase());
