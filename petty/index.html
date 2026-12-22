@@ -44,7 +44,7 @@
     text-align:center;font-weight:800;font-size:clamp(15px,4.4vw,19px);line-height:1.2;margin:0 0 8px;
   }
   .tagline .no{white-space:nowrap}
-  .instruction{text-align:center;font-weight:900;font-size:17px;margin:0 0 6px}
+  .instruction{text-align:left;font-weight:900;font-size:17px;margin:2px 0 0}
   /* Rate mine / theirs */
   .toggle{display:flex;border:3px solid var(--line);border-radius:999px;overflow:hidden;margin:0 auto 8px;max-width:420px;background:var(--card)}
   .toggle button{
@@ -53,7 +53,7 @@
   }
   .toggle button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
   /* Dial */
-  .dial-wrap{position:relative;width:min(94vw,540px,max(215px,calc(100dvh - 548px)));margin:0 auto;flex:0 1 auto;min-height:175px;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+  .dial-wrap{position:relative;width:min(94vw,540px,max(215px,calc(100dvh - 500px)));margin:0 auto;flex:0 1 auto;min-height:175px;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
   .dial-wrap:active{cursor:grabbing}
   .dial-wrap svg{display:block;width:100%;height:100%;filter:drop-shadow(0 10px 0 rgba(0,0,0,.14))}
   .needle{transition:transform .22s cubic-bezier(.34,1.4,.64,1);transform-origin:220px 220px}
@@ -154,7 +154,6 @@
       <button type="button" id="rateMine" aria-pressed="true">Rate mine</button>
       <button type="button" id="rateTheirs" aria-pressed="false">Rate theirs</button>
     </div>
-    <p class="instruction">👆 Drag the needle</p>
 
     <div class="dial-wrap" id="dialWrap" role="slider" tabindex="0"
          aria-label="Petty-o-meter needle. Drag around the dial, or use arrow keys."
@@ -167,6 +166,7 @@
     <div class="verdict" aria-live="polite">
       <div class="big" id="verdictBig">52 — PETTY</div>
       <p class="desc" id="verdictDesc"></p>
+      <p class="instruction">👆 Drag the needle</p>
     </div>
 
     <div class="slider-row">
@@ -195,7 +195,7 @@
     </section>
   </div>
 </main>
-<footer><button type="button" class="home-hint" id="homeHintBtn">＋ Add to Home Screen</button><span>v10 · Dec 21, 2026</span></footer>
+<footer><button type="button" class="home-hint" id="homeHintBtn">＋ Add to Home Screen</button><span>v11 · Dec 21, 2026</span></footer>
 <section class="stamp-result home-help" id="homeHelp" aria-label="Add to home screen instructions">
   <button type="button" class="stamp-close" id="homeClose" aria-label="Close instructions">✕</button>
   <div class="home-steps">
