@@ -1,0 +1,507 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Petty-o-meter</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@500;700;800;900&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#f4f1ea; --ink:#16130e; --muted:#5c564a; --card:#fffdf7; --line:#16130e;
+    --sweet:#63d99a; --funny:#ffd93d; --petty:#ff9f2e; --passive:#ff7aa8;
+    --offensive:#ff4b3e; --legal:#7a1010;
+    --btn:#16130e; --btn-ink:#fff7e6;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --bg:#14120f; --ink:#f7f1e3; --muted:#b8ae99; --card:#1e1b16; --line:#f7f1e3;
+      --btn:#ffd93d; --btn-ink:#16130e; }
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Archivo",system-ui,sans-serif;
+    padding:18px 16px calc(28px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
+  }
+  main{max-width:560px;margin:0 auto}
+  @media (min-width:980px){
+    main{max-width:1020px;display:grid;grid-template-columns:minmax(0,560px) minmax(0,1fr);gap:36px;align-items:start}
+    .side{padding-top:8px}
+  }
+  .tagline{
+    text-align:center;font-weight:800;font-size:clamp(17px,4.6vw,21px);line-height:1.25;margin:2px 0 14px;
+  }
+  .tagline .no{white-space:nowrap}
+  /* Rate mine / theirs */
+  .toggle{display:flex;border:3px solid var(--line);border-radius:999px;overflow:hidden;margin:0 auto 14px;max-width:420px;background:var(--card)}
+  .toggle button{
+    flex:1;appearance:none;border:0;background:transparent;color:var(--ink);cursor:pointer;
+    font:800 17px "Archivo",sans-serif;padding:13px 8px;min-height:50px;
+  }
+  .toggle button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+  /* Dial */
+  .dial-wrap{position:relative;width:min(94vw,540px);margin:0 auto;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+  .dial-wrap:active{cursor:grabbing}
+  .dial-wrap svg{display:block;width:100%;height:auto;filter:drop-shadow(0 10px 0 rgba(0,0,0,.14))}
+  .needle{transition:transform .22s cubic-bezier(.34,1.4,.64,1);transform-origin:220px 220px}
+  .dragging .needle{transition:none}
+  .zone-label{font-family:"Anton",sans-serif;fill:#16130e;letter-spacing:.02em;pointer-events:none}
+  .zone-label.legal{fill:#fff}
+  /* Verdict */
+  .verdict{text-align:center;margin:16px auto 4px;max-width:520px}
+  .verdict .big{font-family:"Anton",sans-serif;font-size:clamp(30px,8vw,42px);line-height:1.05;letter-spacing:.01em}
+  .verdict .desc{font-size:clamp(17px,4.5vw,19px);font-weight:600;color:var(--muted);line-height:1.4;margin-top:8px;min-height:2.8em}
+  /* Slider */
+  .slider-row{display:flex;align-items:center;gap:12px;max-width:520px;margin:10px auto 0}
+  .slider-row .end{font-family:"Anton",sans-serif;font-size:15px}
+  input[type=range]{
+    flex:1;appearance:none;-webkit-appearance:none;height:26px;border-radius:999px;border:3px solid var(--line);
+    background:linear-gradient(90deg,var(--sweet) 0 15%,var(--funny) 15% 45%,var(--petty) 45% 60%,var(--passive) 60% 80%,var(--offensive) 80% 95%,var(--legal) 95% 100%);
+    outline-offset:4px;cursor:pointer;min-height:26px;
+  }
+  input[type=range]::-webkit-slider-thumb{
+    -webkit-appearance:none;width:38px;height:38px;border-radius:50%;background:#fff;
+    border:5px solid #16130e;box-shadow:0 2px 0 rgba(0,0,0,.35);cursor:grab;
+  }
+  input[type=range]::-moz-range-thumb{width:28px;height:28px;border-radius:50%;background:#fff;border:5px solid #16130e;cursor:grab}
+  /* Zone chips */
+  .chips{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;max-width:520px;margin:16px auto 0}
+  .chip{
+    appearance:none;border:3px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);
+    font:900 14px/1.15 "Archivo",sans-serif;padding:11px 4px;min-height:52px;cursor:pointer;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;
+  }
+  .chip .dot{width:16px;height:16px;border-radius:50%;border:2px solid #16130e}
+  .chip[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+  .chip:active{transform:translateY(1px)}
+  /* Stamp button */
+  .stamp-btn{
+    display:block;width:min(100%,520px);margin:20px auto 0;appearance:none;cursor:pointer;
+    background:var(--offensive);color:#fff;border:4px solid var(--line);border-radius:18px;
+    font-family:"Anton",sans-serif;font-size:clamp(28px,7vw,34px);letter-spacing:.04em;
+    padding:16px 10px;min-height:70px;box-shadow:0 6px 0 var(--line);
+  }
+  .stamp-btn:active{transform:translateY(4px);box-shadow:0 2px 0 var(--line)}
+  .hint{text-align:center;color:var(--muted);font-weight:600;font-size:15px;margin:12px auto 0;max-width:460px;line-height:1.4}
+  /* Stamp result */
+  .stamp-result{display:none;max-width:520px;margin:22px auto 0;text-align:center}
+  .stamp-result.show{display:block}
+  .stamp-result img{
+    width:min(86vw,420px);height:auto;border:3px solid var(--line);border-radius:16px;background:#fff;
+  }
+  .stamp-result img.slam{animation:slam .38s cubic-bezier(.2,1.6,.4,1)}
+  @keyframes slam{0%{transform:scale(1.7) rotate(-9deg);opacity:0}60%{opacity:1}100%{transform:scale(1) rotate(-2deg)}}
+  .stamp-result img{transform:rotate(-2deg)}
+  @media (prefers-reduced-motion:reduce){.stamp-result img.slam{animation:none}.needle{transition:none}}
+  .stamp-actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:18px}
+  .stamp-actions button{
+    appearance:none;cursor:pointer;border:3px solid var(--line);border-radius:999px;
+    background:var(--btn);color:var(--btn-ink);font:900 16px "Archivo",sans-serif;
+    padding:13px 22px;min-height:52px;
+  }
+  .stamp-actions button.ghost{background:var(--card);color:var(--ink)}
+  .toast{
+    position:fixed;left:50%;bottom:calc(22px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
+    transform:translate(-50%,80px);background:#16130e;color:#fff7e6;border:2px solid #fff7e6;
+    font-weight:800;font-size:16px;padding:12px 20px;border-radius:999px;opacity:0;pointer-events:none;
+    transition:transform .25s ease,opacity .25s ease;z-index:10;max-width:92vw;text-align:center;
+  }
+  .toast.show{transform:translate(-50%,0);opacity:1}
+  footer{text-align:center;color:var(--muted);font-size:13px;font-weight:600;margin-top:30px}
+  .side .verdict{margin-top:6px}
+  @media (max-width:979px){.side{display:contents}}
+
+  /* One phone screen, no scrolling (Daniel, Dec 21 2026) */
+  @media (max-width:979px){
+    html,body{height:100dvh;overflow:hidden}
+    body{padding:10px 14px calc(8px + env(safe-area-inset-bottom,0px))}
+    main{height:100%;display:flex;flex-direction:column}
+    main>div:first-child{display:contents}
+    .tagline{font-size:15px;line-height:1.2;margin:0 0 8px}
+    .toggle{margin-bottom:8px;width:100%}
+    .toggle button{padding:9px 8px;min-height:42px;font-size:16px}
+    .dial-wrap{width:min(92vw,calc(100dvh - 455px),430px)}
+    .verdict{margin:8px auto 0;width:100%}
+    .verdict .big{font-size:27px}
+    .verdict .desc{font-size:14.5px;line-height:1.3;margin-top:3px;min-height:0}
+    .slider-row{margin-top:7px;width:100%}
+    input[type=range]{height:22px;min-height:22px}
+    input[type=range]::-webkit-slider-thumb{width:32px;height:32px}
+    .chips{margin-top:9px;gap:7px;width:100%}
+    .chip{min-height:40px;padding:6px 2px;font-size:12px;flex-direction:row;gap:5px}
+    .chip .dot{width:11px;height:11px;flex:none}
+    .stamp-btn{margin-top:10px;padding:11px 10px;min-height:56px;font-size:27px}
+    .hint{font-size:12.5px;margin-top:7px;line-height:1.3}
+    footer{margin-top:6px;font-size:11px}
+    .stamp-result{position:fixed;inset:0;z-index:20;margin:0;max-width:none;
+      background:rgba(10,8,5,.85);padding:18px 16px calc(16px + env(safe-area-inset-bottom,0px));
+      flex-direction:column;align-items:center;justify-content:center}
+    .stamp-result.show{display:flex}
+    .stamp-result img{width:min(88vw,420px);max-height:64dvh;object-fit:contain}
+    .stamp-actions{margin-top:16px}
+  }
+  @media (max-width:979px) and (max-height:760px){
+    .hint{display:none}
+    .dial-wrap{width:min(92vw,calc(100dvh - 415px),430px)}
+  }
+  @media (max-width:979px) and (max-height:640px){
+    .chips{display:none}
+    .dial-wrap{width:min(92vw,calc(100dvh - 320px),430px)}
+  }
+</style>
+</head>
+<body>
+<main>
+  <div>
+    <p class="tagline">Sweet through offensive.<br/>Set it. Stamp it. <span class="no">No calibration, no appeals.</span></p>
+
+    <div class="toggle" role="group" aria-label="Who are you rating?">
+      <button type="button" id="rateMine" aria-pressed="true">Rate mine</button>
+      <button type="button" id="rateTheirs" aria-pressed="false">Rate theirs</button>
+    </div>
+
+    <div class="dial-wrap" id="dialWrap" role="slider" tabindex="0"
+         aria-label="Petty-o-meter needle. Drag around the dial, or use arrow keys."
+         aria-valuemin="0" aria-valuemax="100" aria-valuenow="52" aria-valuetext="52, Petty">
+      <svg id="dial" viewBox="0 0 440 440" aria-hidden="true"></svg>
+    </div>
+  </div>
+
+  <div class="side">
+    <div class="verdict" aria-live="polite">
+      <div class="big" id="verdictBig">52 — PETTY</div>
+      <p class="desc" id="verdictDesc"></p>
+    </div>
+
+    <div class="slider-row">
+      <span class="end">0</span>
+      <input type="range" id="slider" min="0" max="100" step="1" value="52" aria-label="Petty level, 0 to 100" />
+      <span class="end">100</span>
+    </div>
+
+    <div class="chips" id="chips" role="group" aria-label="Jump to a zone"></div>
+
+    <button type="button" class="stamp-btn" id="stampBtn">STAMP IT · SHARE IT</button>
+    <p class="hint">Drag the needle. Stamp it, send the picture anywhere.</p>
+
+    <section class="stamp-result" id="stampResult" aria-label="Your stamp">
+      <img id="stampImg" alt="Your Petty-o-meter stamp" />
+      <div class="stamp-actions">
+        <button type="button" id="shareBtn">Share it</button>
+        <button type="button" id="downloadBtn" class="ghost">Save picture</button>
+        <button type="button" id="copyBtn" class="ghost">Copy verdict</button>
+        <button type="button" id="closeBtn" class="ghost">Close</button>
+      </div>
+    </section>
+  </div>
+</main>
+<footer>Petty-o-meter · v3 · Dec 21, 2026</footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(function(){
+  "use strict";
+  var ZONES = [
+    {name:"SWEET",             from:0,  to:15,  jump:7,  color:"#63d99a", dark:"#0e7a45", labelSize:17,
+     desc:"Kind, warm, possibly boring. Nobody needs a lawyer or a feelings seminar."},
+    {name:"FUNNY",             from:15, to:45,  jump:32, color:"#ffd93d", dark:"#8a6d00", labelSize:19,
+     desc:"Maximum funny territory. The joke hits and nobody's butt-hurt."},
+    {name:"PETTY",             from:45, to:60,  jump:52, color:"#ff9f2e", dark:"#a85a00", labelSize:19,
+     desc:"Overt on purpose, probably funny. Petty is a choice — own it out loud."},
+    {name:"PASSIVE AGGRESSIVE",from:60, to:80,  jump:70, color:"#ff7aa8", dark:"#b81e57", labelSize:13,
+     lines:["PASSIVE","AGGRESSIVE"],
+     desc:"The jab pretending it never happened. Rude with plausible deniability."},
+    {name:"OFFENSIVE",         from:80, to:95,  jump:87, color:"#ff4b3e", dark:"#c41f14", labelSize:15,
+     desc:"Sledgehammer mode. No subtlety was harmed, because none was invited."},
+    {name:"LEGAL",             from:95, to:100, jump:97, color:"#7a1010", dark:"#7a1010", labelSize:13,
+     desc:"Meter broken. Call 911, get a lawyer, prepare the cuffs."}
+  ];
+  var value = 52, who = "mine", lastZone = null;
+  var CX=220, CY=220, R_OUT=205, R_IN=128, R_MID=(R_OUT+R_IN)/2;
+
+  function zoneOf(v){ for(var i=0;i<ZONES.length;i++){ if(v<ZONES[i].to || i===ZONES.length-1) return ZONES[i]; } }
+  // Full circle: 0 and 100 meet at the bottom, PETTY sits at the top, values run clockwise.
+  function degOf(v){ return (v-52.5)*3.6; }
+  function pt(r,deg){ var a=deg*Math.PI/180; return [CX+r*Math.sin(a), CY-r*Math.cos(a)]; }
+  function el(tag,attrs){ var e=document.createElementNS("http://www.w3.org/2000/svg",tag);
+    for(var k in attrs) e.setAttribute(k,attrs[k]); return e; }
+
+  /* ---- Build the dial ---- */
+  var svg=document.getElementById("dial");
+  svg.appendChild(el("circle",{cx:CX,cy:CY,r:R_OUT+7,fill:"#16130e"}));
+  svg.appendChild(el("circle",{cx:CX,cy:CY,r:R_OUT+2,fill:"#fffdf7"}));
+
+  ZONES.forEach(function(z){
+    var a0=degOf(z.from)+0.7, a1=degOf(z.to)-0.7;
+    var p0=pt(R_OUT,a0), p1=pt(R_OUT,a1), p2=pt(R_IN,a1), p3=pt(R_IN,a0);
+    var large=(a1-a0)>180?1:0;
+    var d="M"+p0[0].toFixed(1)+" "+p0[1].toFixed(1)+
+          " A"+R_OUT+" "+R_OUT+" 0 "+large+" 1 "+p1[0].toFixed(1)+" "+p1[1].toFixed(1)+
+          " L"+p2[0].toFixed(1)+" "+p2[1].toFixed(1)+
+          " A"+R_IN+" "+R_IN+" 0 "+large+" 0 "+p3[0].toFixed(1)+" "+p3[1].toFixed(1)+" Z";
+    svg.appendChild(el("path",{d:d,fill:z.color}));
+    // label
+    var mid=degOf((z.from+z.to)/2), lp=pt(R_MID,mid);
+    var lines=z.lines||[z.name];
+    lines.forEach(function(line,i){
+      var t=el("text",{x:lp[0].toFixed(1),y:(lp[1]+(i-(lines.length-1)/2)*(z.labelSize+2)).toFixed(1),
+        "text-anchor":"middle","dominant-baseline":"central","font-size":z.labelSize,
+        "class":"zone-label"+(z.name==="LEGAL"?" legal":"")});
+      t.textContent=line; svg.appendChild(t);
+    });
+  });
+  // tick marks every 10
+  for(var tv=0;tv<100;tv+=10){
+    var tp0=pt(R_IN-4,degOf(tv)), tp1=pt(R_IN-14,degOf(tv));
+    svg.appendChild(el("line",{x1:tp0[0],y1:tp0[1],x2:tp1[0],y2:tp1[1],stroke:"#16130e","stroke-width":3,"stroke-linecap":"round",opacity:.55}));
+  }
+  // center face text
+  function faceText(txt,y,size,fill,family,weight,spacing){
+    var t=el("text",{x:CX,y:y,"text-anchor":"middle","dominant-baseline":"central",
+      "font-size":size,fill:fill,"font-family":family,"font-weight":weight||400,"letter-spacing":spacing||0,
+      stroke:"#fffdf7","stroke-width":5,"paint-order":"stroke","stroke-linejoin":"round"});
+    t.textContent=txt; svg.appendChild(t); return t;
+  }
+  faceText("PETTY-O-METER",158,18,"#16130e","Anton, sans-serif",400,"0.06em");
+  var numText=faceText("52",288,66,"#16130e","Anton, sans-serif");
+  var zoneText=faceText("PETTY",330,20,"#a85a00","Archivo, sans-serif",900,"0.08em");
+
+  // needle (points up at 0deg; rotated by degOf(value))
+  var needle=el("g",{"class":"needle"});
+  needle.appendChild(el("polygon",{points:"220,34 229,220 211,220",fill:"#16130e",stroke:"#fffdf7","stroke-width":3,"stroke-linejoin":"round"}));
+  needle.appendChild(el("polygon",{points:"220,262 228,220 212,220",fill:"#16130e",stroke:"#fffdf7","stroke-width":3,"stroke-linejoin":"round"}));
+  svg.appendChild(needle);
+  svg.appendChild(el("circle",{cx:CX,cy:CY,r:27,fill:"#16130e"}));
+  var hubDot=el("circle",{cx:CX,cy:CY,r:11,fill:"#ff9f2e"});
+  svg.appendChild(hubDot);
+
+  /* ---- Chips ---- */
+  var chipsBox=document.getElementById("chips"), chipBtns=[];
+  ZONES.forEach(function(z){
+    var b=document.createElement("button");
+    b.type="button"; b.className="chip"; b.setAttribute("aria-pressed","false");
+    b.innerHTML='<span class="dot" style="background:'+z.color+'"></span>'+z.name.replace(" ","<br/>");
+    b.addEventListener("click",function(){ setValue(z.jump,true); });
+    chipsBox.appendChild(b); chipBtns.push(b);
+  });
+
+  /* ---- State ---- */
+  var wrap=document.getElementById("dialWrap"), slider=document.getElementById("slider");
+  var big=document.getElementById("verdictBig"), desc=document.getElementById("verdictDesc");
+
+  function setValue(v,buzz){
+    value=Math.max(0,Math.min(100,Math.round(v)));
+    var z=zoneOf(value);
+    needle.style.transform="rotate("+degOf(value)+"deg)";
+    numText.textContent=value;
+    zoneText.textContent=z.name; zoneText.setAttribute("fill",z.dark);
+    hubDot.setAttribute("fill",z.color);
+    big.textContent=value+" — "+z.name;
+    desc.textContent=z.desc;
+    slider.value=value;
+    wrap.setAttribute("aria-valuenow",value);
+    wrap.setAttribute("aria-valuetext",value+", "+z.name.toLowerCase());
+    chipBtns.forEach(function(b,i){ b.setAttribute("aria-pressed", ZONES[i]===z ? "true":"false"); });
+    if(buzz && lastZone && lastZone!==z && navigator.vibrate){ try{navigator.vibrate(12);}catch(e){} }
+    lastZone=z;
+  }
+
+  /* ---- Drag the needle around the full circle ---- */
+  var dragging=false;
+  function valueFromEvent(e){
+    var r=wrap.getBoundingClientRect();
+    var dx=e.clientX-(r.left+r.width/2), dy=e.clientY-(r.top+r.height/2);
+    if(Math.hypot(dx,dy)<8) return null;
+    var deg=Math.atan2(dx,-dy)*180/Math.PI;      // clockwise from top
+    var v=deg/3.6+52.5;
+    v=((v%100)+100)%100;
+    return v;
+  }
+  wrap.addEventListener("pointerdown",function(e){
+    dragging=true; wrap.classList.add("dragging");
+    try{wrap.setPointerCapture(e.pointerId);}catch(err){}
+    var v=valueFromEvent(e); if(v!==null) setValue(v,true);
+    e.preventDefault();
+  });
+  wrap.addEventListener("pointermove",function(e){
+    if(!dragging) return;
+    var v=valueFromEvent(e); if(v!==null) setValue(v,true);
+  });
+  ["pointerup","pointercancel"].forEach(function(t){
+    wrap.addEventListener(t,function(){ dragging=false; wrap.classList.remove("dragging"); });
+  });
+  wrap.addEventListener("keydown",function(e){
+    var step=e.shiftKey?10:1;
+    if(e.key==="ArrowRight"||e.key==="ArrowUp"){ setValue(value+step,true); e.preventDefault(); }
+    if(e.key==="ArrowLeft"||e.key==="ArrowDown"){ setValue(value-step,true); e.preventDefault(); }
+  });
+  slider.addEventListener("input",function(){ setValue(+slider.value,true); });
+
+  /* ---- Rate mine / theirs ---- */
+  var btnMine=document.getElementById("rateMine"), btnTheirs=document.getElementById("rateTheirs");
+  function setWho(w){
+    who=w;
+    btnMine.setAttribute("aria-pressed", w==="mine"?"true":"false");
+    btnTheirs.setAttribute("aria-pressed", w==="theirs"?"true":"false");
+  }
+  btnMine.addEventListener("click",function(){ setWho("mine"); });
+  btnTheirs.addEventListener("click",function(){ setWho("theirs"); });
+
+  function verdictText(){
+    var z=zoneOf(value);
+    var subj = who==="mine" ? "I'm" : "You're";
+    return "PETTY-O-METER: "+subj+" a "+value+" — "+z.name+". "+z.desc+" No calibration, no appeals.";
+  }
+
+  /* ---- Stamp picture (canvas) ---- */
+  function drawStamp(){
+    var S=1080, c=document.createElement("canvas"); c.width=S; c.height=S;
+    var x=c.getContext("2d");
+    x.fillStyle="#fffdf7"; x.fillRect(0,0,S,S);
+    var cx=S/2, cy=470, rOut=400, rIn=250, rMid=(rOut+rIn)/2;
+    function rad(deg){ return (deg-90)*Math.PI/180; }
+    function cpt(r,deg){ var a=deg*Math.PI/180; return [cx+r*Math.sin(a), cy-r*Math.cos(a)]; }
+    x.beginPath(); x.arc(cx,cy,rOut+14,0,Math.PI*2); x.fillStyle="#16130e"; x.fill();
+    x.beginPath(); x.arc(cx,cy,rOut+4,0,Math.PI*2); x.fillStyle="#fffdf7"; x.fill();
+    ZONES.forEach(function(z){
+      x.beginPath();
+      x.arc(cx,cy,rOut,rad(degOf(z.from)+0.7),rad(degOf(z.to)-0.7));
+      x.arc(cx,cy,rIn,rad(degOf(z.to)-0.7),rad(degOf(z.from)+0.7),true);
+      x.closePath(); x.fillStyle=z.color; x.fill();
+      var mid=degOf((z.from+z.to)/2), lp=cpt(rMid,mid);
+      var lines=z.lines||[z.name], size=z.labelSize*1.9;
+      x.fillStyle=z.name==="LEGAL"?"#fff":"#16130e";
+      x.font=size+"px Anton, 'Arial Narrow', sans-serif";
+      x.textAlign="center"; x.textBaseline="middle";
+      lines.forEach(function(line,i){
+        x.fillText(line,lp[0],lp[1]+(i-(lines.length-1)/2)*(size+4));
+      });
+    });
+    var z=zoneOf(value);
+    x.fillStyle="#16130e"; x.textAlign="center"; x.textBaseline="middle";
+    x.font="42px Anton, 'Arial Narrow', sans-serif";
+    x.fillText("P E T T Y - O - M E T E R",cx,cy-128);
+    x.font="132px Anton, 'Arial Narrow', sans-serif";
+    x.fillText(String(value),cx,cy+140);
+    x.font="900 40px Archivo, Arial, sans-serif"; x.fillStyle=z.dark;
+    x.fillText(z.name,cx,cy+224);
+    // needle
+    var tip=cpt(rOut-34,degOf(value)), tail=cpt(84,degOf(value)+180);
+    var perp=degOf(value)+90, s1=cpt(17,perp), s2=cpt(17,perp+180);
+    // shift side points to center
+    s1=[cx+(s1[0]-cx),cy+(s1[1]-cy)]; s2=[cx+(s2[0]-cx),cy+(s2[1]-cy)];
+    x.beginPath();
+    x.moveTo(tip[0],tip[1]); x.lineTo(s1[0],s1[1]); x.lineTo(tail[0],tail[1]); x.lineTo(s2[0],s2[1]);
+    x.closePath(); x.fillStyle="#16130e"; x.fill();
+    x.lineWidth=6; x.strokeStyle="#fffdf7"; x.stroke();
+    x.beginPath(); x.arc(cx,cy,54,0,Math.PI*2); x.fillStyle="#16130e"; x.fill();
+    x.beginPath(); x.arc(cx,cy,22,0,Math.PI*2); x.fillStyle=z.color; x.fill();
+    // verdict strip
+    x.fillStyle="#16130e";
+    x.font="64px Anton, 'Arial Narrow', sans-serif";
+    x.fillText((who==="mine"?"I'M A ":"YOU'RE A ")+value+" — "+z.name, cx, 952);
+    x.font="700 32px Archivo, Arial, sans-serif"; x.fillStyle="#5c564a";
+    x.fillText("No calibration. No appeals.", cx, 1012);
+    return c;
+  }
+  function stampBlob(){
+    var url=drawStamp().toDataURL("image/png");
+    var bin=atob(url.split(",")[1]), arr=new Uint8Array(bin.length);
+    for(var i=0;i<bin.length;i++) arr[i]=bin.charCodeAt(i);
+    return {url:url, blob:new Blob([arr],{type:"image/png"})};
+  }
+
+  var toast=document.getElementById("toast"), toastTimer=null;
+  function showToast(msg){
+    toast.textContent=msg; toast.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer=setTimeout(function(){ toast.classList.remove("show"); },2600);
+  }
+  function thud(){
+    try{
+      var AC=window.AudioContext||window.webkitAudioContext; if(!AC) return;
+      var ctx=thud.ctx||(thud.ctx=new AC());
+      if(ctx.state==="suspended") ctx.resume();
+      var o=ctx.createOscillator(), g=ctx.createGain();
+      o.type="sine"; o.frequency.setValueAtTime(150,ctx.currentTime);
+      o.frequency.exponentialRampToValueAtTime(45,ctx.currentTime+0.16);
+      g.gain.setValueAtTime(0.5,ctx.currentTime);
+      g.gain.exponentialRampToValueAtTime(0.001,ctx.currentTime+0.2);
+      o.connect(g); g.connect(ctx.destination);
+      o.start(); o.stop(ctx.currentTime+0.22);
+    }catch(e){}
+    if(navigator.vibrate){ try{navigator.vibrate(60);}catch(e){} }
+  }
+
+  var result=document.getElementById("stampResult"), stampImg=document.getElementById("stampImg");
+  var current=null;
+  function makeStamp(){
+    current=stampBlob();
+    stampImg.src=current.url;
+    result.classList.add("show");
+    stampImg.classList.remove("slam"); void stampImg.offsetWidth; stampImg.classList.add("slam");
+    thud();
+    return current;
+  }
+  function shareStamp(s){
+    var file=null;
+    try{ file=new File([s.blob],"petty-o-meter-"+value+".png",{type:"image/png"}); }catch(e){}
+    if(file && navigator.canShare && navigator.canShare({files:[file]}) && navigator.share){
+      navigator.share({files:[file], text:verdictText()}).catch(function(){ /* user closed sheet; stamp stays below */ });
+      return true;
+    }
+    return false;
+  }
+  document.getElementById("stampBtn").addEventListener("click",function(){
+    var s=makeStamp();
+    if(!shareStamp(s)){
+      showToast("Stamped. Save it or copy the verdict.");
+    }
+  });
+  document.getElementById("shareBtn").addEventListener("click",function(){
+    var s=current||makeStamp();
+    if(!shareStamp(s)) showToast("No share sheet here — save the picture instead.");
+  });
+  document.getElementById("downloadBtn").addEventListener("click",function(){
+    var s=current||makeStamp();
+    var a=document.createElement("a");
+    a.href=URL.createObjectURL(s.blob);
+    a.download="petty-o-meter-"+value+"-"+zoneOf(value).name.toLowerCase().replace(/ /g,"-")+".png";
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function(){ URL.revokeObjectURL(a.href); },4000);
+    showToast("Saved. Drop it in the chat.");
+  });
+  document.getElementById("copyBtn").addEventListener("click",function(){
+    var txt=verdictText();
+    function done(){ showToast("Verdict copied."); }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(txt).then(done,function(){ fallback(); });
+    } else fallback();
+    function fallback(){
+      var ta=document.createElement("textarea"); ta.value=txt;
+      ta.style.position="fixed"; ta.style.opacity="0";
+      document.body.appendChild(ta); ta.select();
+      try{ document.execCommand("copy"); done(); }catch(e){ showToast(txt); }
+      ta.remove();
+    }
+  });
+
+  document.getElementById("closeBtn").addEventListener("click",function(){
+    result.classList.remove("show");
+  });
+  result.addEventListener("click",function(e){
+    if(e.target===result) result.classList.remove("show");
+  });
+
+  if(document.fonts && document.fonts.load){
+    document.fonts.load("40px Anton"); document.fonts.load("900 40px Archivo");
+  }
+  setValue(52,false);
+})();
+</script>
+</body>
+</html>
