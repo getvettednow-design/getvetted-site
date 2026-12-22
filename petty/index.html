@@ -41,7 +41,7 @@
     .dial-wrap{width:min(94vw,340px) !important}
   }
   .tagline{
-    text-align:center;font-weight:800;font-size:clamp(15px,4.4vw,19px);line-height:1.2;margin:0 0 8px;
+    text-align:center;font-weight:800;font-size:clamp(17px,5vw,22px);line-height:1.2;margin:0 0 8px;
   }
   .tagline .no{white-space:nowrap}
   .instruction{text-align:left;font-weight:900;font-size:17px;margin:2px 0 0}
@@ -53,7 +53,7 @@
   }
   .toggle button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
   /* Dial */
-  .dial-wrap{position:relative;width:min(94vw,540px,max(215px,calc(100dvh - 465px)));margin:0 auto;flex:0 1 auto;min-height:175px;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+  .dial-wrap{position:relative;width:min(94vw,540px,max(215px,calc(100dvh - 430px)));margin:0 auto;flex:0 1 auto;min-height:175px;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
   .dial-wrap:active{cursor:grabbing}
   .dial-wrap svg{display:block;width:100%;height:100%;filter:drop-shadow(0 10px 0 rgba(0,0,0,.14))}
   .needle{transition:transform .22s cubic-bezier(.34,1.4,.64,1);transform-origin:220px 220px}
@@ -63,7 +63,7 @@
   /* Verdict */
   .verdict{text-align:left;margin:8px auto 0;max-width:520px}
   .verdict .big{text-align:center;font-family:"Anton",sans-serif;font-size:clamp(27px,7.4vw,38px);line-height:1.05;letter-spacing:.01em}
-  .verdict .desc{font-size:clamp(15px,4.2vw,17px);font-weight:600;color:var(--muted);line-height:1.3;margin-top:4px;min-height:2.6em}
+  .verdict .desc{font-size:clamp(17px,4.8vw,20px);font-weight:600;color:var(--muted);line-height:1.3;margin-top:4px;min-height:2.6em}
   /* Slider */
   .slider-row{display:flex;align-items:center;gap:12px;max-width:520px;margin:4px auto 0;width:100%}
   .slider-row .end{font-family:"Anton",sans-serif;font-size:15px}
@@ -166,7 +166,6 @@
     <div class="verdict" aria-live="polite">
       <div class="big" id="verdictBig">52 — PETTY</div>
       <p class="desc" id="verdictDesc"></p>
-      <p class="instruction">👆 Drag the needle</p>
     </div>
 
     <div class="slider-row">
@@ -309,7 +308,7 @@
     zoneText.textContent=z.name; zoneText.setAttribute("fill",z.dark);
     hubDot.setAttribute("fill",z.color);
     big.textContent=value+" — "+z.name;
-    desc.textContent=z.desc;
+    desc.textContent=z.desc+" 👇 Drag the needle";
     slider.value=value;
     wrap.setAttribute("aria-valuenow",value);
     wrap.setAttribute("aria-valuetext",value+", "+z.name.toLowerCase());
