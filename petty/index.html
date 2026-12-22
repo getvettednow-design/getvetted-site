@@ -44,6 +44,7 @@
     text-align:center;font-weight:800;font-size:clamp(15px,4.4vw,19px);line-height:1.2;margin:0 0 8px;
   }
   .tagline .no{white-space:nowrap}
+  .instruction{text-align:center;font-weight:900;font-size:17px;margin:0 0 6px}
   /* Rate mine / theirs */
   .toggle{display:flex;border:3px solid var(--line);border-radius:999px;overflow:hidden;margin:0 auto 8px;max-width:420px;background:var(--card)}
   .toggle button{
@@ -52,7 +53,7 @@
   }
   .toggle button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
   /* Dial */
-  .dial-wrap{position:relative;width:min(94vw,540px,max(215px,calc(100dvh - 498px)));margin:0 auto;flex:0 1 auto;min-height:175px;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+  .dial-wrap{position:relative;width:min(94vw,540px,max(215px,calc(100dvh - 548px)));margin:0 auto;flex:0 1 auto;min-height:175px;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
   .dial-wrap:active{cursor:grabbing}
   .dial-wrap svg{display:block;width:100%;height:100%;filter:drop-shadow(0 10px 0 rgba(0,0,0,.14))}
   .needle{transition:transform .22s cubic-bezier(.34,1.4,.64,1);transform-origin:220px 220px}
@@ -60,8 +61,8 @@
   .zone-label{font-family:"Anton",sans-serif;fill:#16130e;letter-spacing:.02em;pointer-events:none}
   .zone-label.legal{fill:#fff}
   /* Verdict */
-  .verdict{text-align:center;margin:8px auto 0;max-width:520px}
-  .verdict .big{font-family:"Anton",sans-serif;font-size:clamp(27px,7.4vw,38px);line-height:1.05;letter-spacing:.01em}
+  .verdict{text-align:left;margin:8px auto 0;max-width:520px}
+  .verdict .big{text-align:center;font-family:"Anton",sans-serif;font-size:clamp(27px,7.4vw,38px);line-height:1.05;letter-spacing:.01em}
   .verdict .desc{font-size:clamp(15px,4.2vw,17px);font-weight:600;color:var(--muted);line-height:1.3;margin-top:4px;min-height:2.6em}
   /* Slider */
   .slider-row{display:flex;align-items:center;gap:12px;max-width:520px;margin:4px auto 0;width:100%}
@@ -139,7 +140,7 @@
     transition:transform .25s ease,opacity .25s ease;z-index:10;max-width:92vw;text-align:center;
   }
   .toast.show{transform:translate(-50%,0);opacity:1}
-  footer{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;
+  footer{display:flex;align-items:center;justify-content:space-between;padding:0 2px 54px;gap:10px;flex-wrap:wrap;
     color:var(--muted);font-size:12px;font-weight:600;margin-top:7px;flex:none;line-height:1.45}
   @media (max-width:979px){.side,main>div:first-child{display:contents}}
 </style>
@@ -147,12 +148,13 @@
 <body>
 <main>
   <div>
-    <p class="tagline">Sweet through offensive.<br/>Set it. Stamp it. <span class="no">No calibration, no appeals.</span></p>
+    <p class="tagline">Sweet through offensive.<br/>Set it. Stamp it. Send it. <span class="no">No appeals.</span></p>
 
     <div class="toggle" role="group" aria-label="Who are you rating?">
       <button type="button" id="rateMine" aria-pressed="true">Rate mine</button>
       <button type="button" id="rateTheirs" aria-pressed="false">Rate theirs</button>
     </div>
+    <p class="instruction">👆 Drag the needle</p>
 
     <div class="dial-wrap" id="dialWrap" role="slider" tabindex="0"
          aria-label="Petty-o-meter needle. Drag around the dial, or use arrow keys."
@@ -193,7 +195,7 @@
     </section>
   </div>
 </main>
-<footer><button type="button" class="home-hint" id="homeHintBtn">＋ Add to Home Screen</button><span>Drag the needle · v9 · Dec 21, 2026</span></footer>
+<footer><button type="button" class="home-hint" id="homeHintBtn">＋ Add to Home Screen</button><span>v10 · Dec 21, 2026</span></footer>
 <section class="stamp-result home-help" id="homeHelp" aria-label="Add to home screen instructions">
   <button type="button" class="stamp-close" id="homeClose" aria-label="Close instructions">✕</button>
   <div class="home-steps">
@@ -359,7 +361,7 @@
 
   function verdictText(){
     var z=zoneOf(value);
-    return "PETTY-O-METER: That was a "+value+" — "+z.name+". "+z.desc+" No calibration, no appeals. Get your own Petty-o-meter and stamp somebody back: https://getvetted.now/petty";
+    return "PETTY-O-METER: That was a "+value+" — "+z.name+". "+z.desc+" No appeals. Get your own Petty-o-meter and stamp somebody back: https://getvetted.now/petty";
   }
 
   /* ---- Stamp picture (canvas) ---- */
@@ -410,7 +412,7 @@
     x.font="62px Anton, 'Arial Narrow', sans-serif";
     x.fillText("THAT WAS A "+value+" — "+z.name, cx, 878);
     x.font="700 31px Archivo, Arial, sans-serif"; x.fillStyle="#5c564a";
-    x.fillText("No calibration. No appeals.", cx, 932);
+    x.fillText("No appeals.", cx, 932);
     // get-yours banner, baked into every stamp that gets sent
     var bw=760, bh=74, bx=cx-bw/2, by=968;
     x.beginPath();
